@@ -161,7 +161,10 @@
       .skills-grid { grid-template-columns: 1fr; gap: 0.2rem; }
       .skills-grid .label { text-align: left; }
       .project-header { flex-direction: column; gap: 0.5rem; }
-      nav .nav-links { gap: 1rem; }
+      nav { padding: 0 1rem; }
+      nav .nav-name { display: none; }
+      nav .nav-inner { justify-content: flex-start; }
+      nav .nav-links { gap: 1rem; overflow-x: auto; white-space: nowrap; }
       nav .nav-links a { font-size: 0.8rem; }
     }
     .fade-in {
@@ -182,6 +185,7 @@
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#publications">Publications</a></li>
+      <li><a href="#research">Research</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -199,7 +203,10 @@
     I work on distribution-free uncertainty quantification: conformal prediction and conformal risk control for settings where standard guarantees break down, including non-monotone losses, group-conditional validity, and multi-label prediction. My results combine finite-sample theory, including minimax lower bounds, with simulation studies and real-data experiments.
   </p>
   <p>
-    PhD candidate at NJIT (advisor: Wenge Guo), graduating in summer 2027 and seeking a postdoctoral position in conformal inference and risk control.
+    I also work on applied problems with health data: survival analysis with censored outcomes, propensity-score methods for real-world data, and clinical-trial simulation, mostly in R.
+  </p>
+  <p>
+    PhD candidate at NJIT (advisor: Wenge Guo), expected to graduate in spring 2027, and looking for postdoctoral and statistician roles.
   </p>
   <div class="links">
     <a href="mailto:ta429@njit.edu">
@@ -229,13 +236,24 @@
 
   <div class="pub">
     <div class="pub-title">Group-Conditional Conformal Risk Control: Exact Guarantees, Limits, and Overlapping Extensions</div>
-    <div class="pub-meta">Manuscript being submitted to a journal; arXiv preprint to follow. Code: <a href="https://github.com/TareqAldirawi94/Group-Conditional-Conformal-Risk-Control" target="_blank">Group-Conditional-Conformal-Risk-Control</a></div>
+    <div class="pub-meta">T. Aldirawi and W. Guo. Preprint:
+      <a href="https://arxiv.org/abs/2611.10472" target="_blank">arXiv:2611.10472</a>
+      · <a href="https://arxiv.org/pdf/2611.10472" target="_blank">PDF</a>
+      · Code: <a href="https://github.com/TareqAldirawi94/Group-Conditional-Conformal-Risk-Control" target="_blank">GitHub</a></div>
+  </div>
+
+  <div class="pub">
+    <div class="pub-title">Dependence-Aware Conformal Prediction for Multi-Label Classification with k-FWER Control</div>
+    <div class="pub-meta">C. Tyagi, T. Aldirawi, and W. Guo. In preparation.</div>
+  </div>
+
+  <div class="pub">
+    <div class="pub-meta">Also in preparation: censoring-adjusted risk control for survival prediction; risk control with missing data modalities.</div>
   </div>
 </section>
 
-<section id="projects" class="fade-in">
-  <h2>Projects</h2>
-
+<section id="research" class="fade-in">
+  <h2>Research</h2>
 
   <div class="project">
     <div class="project-header">
@@ -258,20 +276,6 @@
 
   <div class="project">
     <div class="project-header">
-      <h3>Multi-Label Classification using Multiple Hypothesis Testing</h3>
-      <div class="tags">
-        <span class="tag">Conformal</span>
-        <span class="tag">FWER</span>
-      </div>
-    </div>
-    <ul>
-      <li>Developed a distribution-free multi-label classification algorithm combining conformal prediction with multiple hypothesis testing</li>
-      <li>Validated on benchmark datasets while maintaining family-wise error rate control</li>
-    </ul>
-  </div>
-
-  <div class="project">
-    <div class="project-header">
       <h3><a href="https://github.com/TareqAldirawi94/Group-Conditional-Conformal-Risk-Control" target="_blank">Group-Conditional Conformal Risk Control: Exact Guarantees, Limits, and Overlapping Extensions</a></h3>
       <div class="tags">
         <span class="tag">Group-Conditional</span>
@@ -284,7 +288,70 @@
       <li>Extended the framework to overlapping groups: exact validity for the pointwise-union rule, a residual-gap theorem, and a sharp lower bound on product-form reconciliation of group thresholds</li>
       <li>Evaluated on simulations and on diabetic retinopathy grading (OIA-DDR, EfficientNet-B0) with leakage-controlled splits</li>
     </ul>
+    <a class="project-link" href="https://arxiv.org/abs/2611.10472" target="_blank">
+      arXiv
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+    &nbsp;&nbsp;
     <a class="project-link" href="https://github.com/TareqAldirawi94/Group-Conditional-Conformal-Risk-Control" target="_blank">
+      View on GitHub
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <div class="project">
+    <div class="project-header">
+      <h3>Dependence-Aware Conformal Prediction for Multi-Label Classification</h3>
+      <div class="tags">
+        <span class="tag">Conformal</span>
+        <span class="tag">k-FWER</span>
+      </div>
+    </div>
+    <ul>
+      <li>Co-developing conformal procedures for multi-label prediction that combine conformal p-values with multiple testing to control the k-family-wise error rate</li>
+      <li>A labelwise procedure and a pairwise procedure that also tests label pairs, with finite-sample guarantees under exchangeability</li>
+    </ul>
+  </div>
+</section>
+
+<section id="projects" class="fade-in">
+  <h2>Projects</h2>
+
+  <div class="project">
+    <div class="project-header">
+      <h3><a href="https://github.com/TareqAldirawi94/external-control-arm-sim" target="_blank">External Control Arms for Single-Arm Oncology Trials</a></h3>
+      <div class="tags">
+        <span class="tag">R</span>
+        <span class="tag">Real-World Evidence</span>
+        <span class="tag">Survival</span>
+      </div>
+    </div>
+    <ul>
+      <li>Simulation study of five estimators of 12-month survival in the trial population when the control arm comes from real-world data: naive, propensity-score weighting, IPCW, outcome model and doubly robust</li>
+      <li>Six scenarios switch on confounding, informative censoring, poor overlap, model misspecification and unmeasured confounding; the doubly robust estimator survived one wrong model but not two, and no method removed unmeasured confounding</li>
+      <li>Bootstrap intervals reached nominal coverage in the base case but under-covered (88% to 91%) under poor overlap</li>
+    </ul>
+    <a class="project-link" href="https://github.com/TareqAldirawi94/external-control-arm-sim" target="_blank">
+      View on GitHub
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <div class="project">
+    <div class="project-header">
+      <h3><a href="https://github.com/TareqAldirawi94/omop-ps-survival" target="_blank">Propensity-Score Survival Analysis on OMOP CDM Data</a></h3>
+      <div class="tags">
+        <span class="tag">SQL</span>
+        <span class="tag">R</span>
+        <span class="tag">OMOP CDM</span>
+      </div>
+    </div>
+    <ul>
+      <li>New-user, active-comparator cohort study (celecoxib vs diclofenac, GI bleeding) on synthetic OHDSI data, with SQL cohort definitions built on the OMOP vocabulary</li>
+      <li>A large-scale (lasso) propensity model with pre-specified GI risk factors uncovered channeling bias that a simple model missed: the hazard ratio fell from 1.35 unadjusted to 1.14 (95% CI 0.92 to 1.42)</li>
+      <li>Sensitivity analyses, 11 negative control outcomes with empirical calibration, and an E-value for unmeasured confounding</li>
+    </ul>
+    <a class="project-link" href="https://github.com/TareqAldirawi94/omop-ps-survival" target="_blank">
       View on GitHub
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
     </a>
@@ -320,13 +387,44 @@
       </div>
     </div>
     <ul>
-      <li>Simulated a Phase II trial and applied split conformal, Mondrian conformal and conformal risk control to adverse-event prediction, alongside efficacy analysis and sample-size planning</li>
-      <li>Verified reproducibility end to end: regenerated reference outputs are byte-identical to the committed files, with tests and continuous integration</li>
+      <li>Simulated a randomized Phase II trial with a written analysis plan and primary estimand; Monte Carlo operating characteristics of a covariate-adjusted ANCOVA (type I error, power, bias, coverage)</li>
+      <li>Applied split conformal, Mondrian conformal and conformal risk control to subgroup prediction intervals and adverse-event prediction</li>
+      <li>Verified reproducibility end to end: regenerated reference outputs are byte-identical to the committed files, with unit tests, GitHub Actions and Quarto reports</li>
     </ul>
     <a class="project-link" href="https://github.com/TareqAldirawi94/clinical-trial-conformal" target="_blank">
       View on GitHub
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
     </a>
+  </div>
+
+  <div class="project compact">
+    <div class="project-header">
+      <h3>Conformal-Gated Retrieval-Augmented Question Answering</h3>
+      <div class="tags"><span class="tag">Python</span><span class="tag">LLM</span><span class="tag">Conformal</span></div>
+    </div>
+    <ul>
+      <li>Question answering over a library of research papers with a locally run LLM and a conformal gate that decides when to answer and when to abstain</li>
+    </ul>
+  </div>
+
+  <div class="project compact">
+    <div class="project-header">
+      <h3>nbrc: Net-Benefit Risk Control</h3>
+      <div class="tags"><span class="tag">R package</span><span class="tag">Decision Curves</span></div>
+    </div>
+    <ul>
+      <li>R package for net-benefit risk control in clinical decision curve analysis, with documentation and a testthat suite</li>
+    </ul>
+  </div>
+
+  <div class="project compact">
+    <div class="project-header">
+      <h3>Heart Failure Mortality Prediction</h3>
+      <div class="tags"><span class="tag">R</span><span class="tag">Machine Learning</span></div>
+    </div>
+    <ul>
+      <li>Compared logistic regression, LASSO, random forest and gradient boosting on clinical records; found and removed a leakage source that inflated accuracy</li>
+    </ul>
   </div>
 
   <div class="project compact">
@@ -366,7 +464,7 @@
   <div class="edu-item">
     <h3>PhD in Applied Probability and Statistics</h3>
     <div class="school">New Jersey Institute of Technology, Newark, NJ</div>
-    <div class="year">August 2022 – Present · Advisor: Wenge Guo · Expected graduation: Summer 2027</div>
+    <div class="year">August 2022 – Present · Advisor: Wenge Guo · Expected graduation: Spring 2027 · Full scholarship for academic merit</div>
     <div class="details">
       Dissertation: Advances in Conformal Risk Control with Applications to Multi-label Classification.
       Coursework includes Survival Analysis, Design of Experiments, Statistical Inference, Generalized Linear Models, Advanced Statistical Learning, and Regression Analysis.
@@ -374,9 +472,15 @@
   </div>
 
   <div class="edu-item">
-    <h3>MSc in Applied Mathematics (Minor: Statistics)</h3>
+    <h3>MSc in Applied Statistics</h3>
     <div class="school">Eötvös Loránd University, Budapest, Hungary</div>
-    <div class="year">September 2019 – December 2021</div>
+    <div class="year">September 2019 – December 2021 · Stipendium Hungaricum Scholarship (full)</div>
+  </div>
+
+  <div class="edu-item">
+    <h3>Teaching</h3>
+    <div class="school">Teaching Assistant, Department of Mathematical Sciences, NJIT</div>
+    <div class="year">2022 – Present · Calculus I and Calculus II</div>
   </div>
 </section>
 
@@ -384,17 +488,26 @@
   <h2>Skills &amp; Tools</h2>
 
   <div class="skills-grid">
-    <div class="label">Methods</div>
-    <div class="value">Conformal Prediction and Risk Control, Distribution-Free Inference, Multiple Hypothesis Testing, Multi-Label Classification, Survival Analysis, GLMs, Experimental Design, Bootstrap Methods, Simulation Studies</div>
+    <div class="label">Inference</div>
+    <div class="value">Monte Carlo simulation, survival analysis (Kaplan–Meier, Cox, IPCW), multiple testing (FWER, k-FWER, FDR), GLMs and penalized regression, bootstrap</div>
 
-    <div class="label">Languages</div>
-    <div class="value">R, Python, SAS, SQL, LaTeX</div>
+    <div class="label">Uncertainty</div>
+    <div class="value">Conformal prediction and risk control, subgroup-level guarantees, distribution shift and importance weighting, leakage-aware validation</div>
 
-    <div class="label">R Packages</div>
-    <div class="value">Shiny, R Markdown, tidyverse, ggplot2, survival, caret, conformalInference</div>
+    <div class="label">Real-world data</div>
+    <div class="value">EHR cohort construction (MIMIC-IV), OMOP CDM and SQL cohort definitions, propensity scores (IPTW, matching, large-scale lasso models), negative controls</div>
 
-    <div class="label">Python</div>
-    <div class="value">scikit-learn, pandas, statsmodels, NumPy</div>
+    <div class="label">Machine learning</div>
+    <div class="value">CNNs (DenseNet, EfficientNet), gradient boosting, random forests, LLM pipelines and retrieval-augmented generation</div>
+
+    <div class="label">R</div>
+    <div class="value">survival, glmnet, MatchIt, ggplot2, tidyverse, R Markdown, Quarto, testthat, package development</div>
+
+    <div class="label">Python and tools</div>
+    <div class="value">PyTorch, scikit-learn, pandas, NumPy, statsmodels; SAS; Git and GitHub Actions; LaTeX</div>
+
+    <div class="label">Compliance</div>
+    <div class="value">PhysioNet-credentialed (MIMIC-IV); CITI human-subjects research training</div>
   </div>
 </section>
 
