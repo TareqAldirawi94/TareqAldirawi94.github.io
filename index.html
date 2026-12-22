@@ -217,10 +217,10 @@
     I work on distribution-free uncertainty quantification: conformal prediction and conformal risk control for settings where standard guarantees break down, including non-monotone losses, group-conditional validity, and multi-label prediction. My results combine finite-sample theory, including minimax lower bounds, with simulation studies and real-data experiments.
   </p>
   <p>
-    I also work on applied problems with health data: survival analysis with censored outcomes, propensity-score methods for real-world data, and clinical-trial simulation, mostly in R.
+    I also work on applied problems with health data: clinical-trial design and simulation (group sequential designs, power and sample size), survival analysis, and propensity-score methods for real-world data, in R and SAS.
   </p>
   <p>
-    PhD candidate at NJIT (advisor: Wenge Guo), expected to graduate in spring 2027, and looking for postdoctoral and statistician roles.
+    PhD candidate at NJIT (advisor: Wenge Guo), expected to graduate in spring 2027, and looking for biostatistician and statistician roles, as well as postdoctoral positions.
   </p>
   <div class="links">
     <a href="mailto:ta429@njit.edu">
@@ -349,59 +349,19 @@
 
   <div class="project">
     <div class="project-header">
-      <h3><a href="https://github.com/TareqAldirawi94/external-control-arm-sim" target="_blank">External Control Arms for Single-Arm Oncology Trials</a></h3>
+      <h3><a href="https://github.com/TareqAldirawi94/sas-oncology-phase3" target="_blank">Group Sequential Design of a Phase III Oncology Trial</a></h3>
       <div class="tags">
-        <span class="tag">R</span>
-        <span class="tag">Real-World Evidence</span>
+        <span class="tag">SAS</span>
+        <span class="tag">Group Sequential</span>
         <span class="tag">Survival</span>
       </div>
     </div>
     <ul>
-      <li>Simulation study of five estimators of 12-month survival in the trial population when the control arm comes from real-world data: naive, propensity-score weighting, IPCW, outcome model and doubly robust</li>
-      <li>Six scenarios switch on confounding, informative censoring, poor overlap, model misspecification and unmeasured confounding; the doubly robust estimator survived one wrong model but not two, and no method removed unmeasured confounding</li>
-      <li>Bootstrap intervals reached nominal coverage in the base case but under-covered (88% to 91%) under poor overlap</li>
+      <li>Event-driven Phase III design with overall survival as the primary endpoint and progression-free survival as secondary, one interim analysis with an O'Brien-Fleming boundary, and Kaplan-Meier, log-rank and Cox analyses (PROC SEQDESIGN, SEQTEST, LIFETEST, PHREG)</li>
+      <li>Operating characteristics from 1,000 simulated trials per scenario: 89.9% power and 2.0% type I error (one-sided 2.5%); trials that stopped at the interim overstated the treatment effect (mean hazard ratio 0.64 vs a true 0.70)</li>
+      <li>Under a delayed treatment effect, a standard futility rule stopped 46% of trials of an effective drug</li>
     </ul>
-    <a class="project-link" href="https://github.com/TareqAldirawi94/external-control-arm-sim" target="_blank">
-      View on GitHub
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-    </a>
-  </div>
-
-  <div class="project">
-    <div class="project-header">
-      <h3><a href="https://github.com/TareqAldirawi94/omop-ps-survival" target="_blank">Propensity-Score Survival Analysis on OMOP CDM Data</a></h3>
-      <div class="tags">
-        <span class="tag">SQL</span>
-        <span class="tag">R</span>
-        <span class="tag">OMOP CDM</span>
-      </div>
-    </div>
-    <ul>
-      <li>New-user, active-comparator cohort study (celecoxib vs diclofenac, GI bleeding) on synthetic OHDSI data, with SQL cohort definitions built on the OMOP vocabulary</li>
-      <li>A large-scale (lasso) propensity model with pre-specified GI risk factors uncovered channeling bias that a simple model missed: the hazard ratio fell from 1.35 unadjusted to 1.14 (95% CI 0.92 to 1.42)</li>
-      <li>Sensitivity analyses, 11 negative control outcomes with empirical calibration, and an E-value for unmeasured confounding</li>
-    </ul>
-    <a class="project-link" href="https://github.com/TareqAldirawi94/omop-ps-survival" target="_blank">
-      View on GitHub
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-    </a>
-  </div>
-
-  <div class="project">
-    <div class="project-header">
-      <h3><a href="https://github.com/TareqAldirawi94/llm-hallucination-crc">Mondrian Conformal Risk Control for LLM Hallucination Detection</a></h3>
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">Conformal Risk Control</span>
-        <span class="tag">scikit-learn</span>
-      </div>
-    </div>
-    <ul>
-      <li>Controlled per-domain false-negative rate on HaluBench (14,900 examples, 6 domains); over 200 passage-grouped resplits, recall averaged 90.0% to 90.9% in every domain, versus 54.8% to 97.0% for a pooled threshold</li>
-      <li>Audited four detectors (TF-IDF, MiniLM, relational features, zero-shot NLI) with passage-clustered bootstrap intervals; showed most apparent signal came from answer length, formatting and lexical overlap artifacts</li>
-      <li>Found and fixed passage leakage across splits and encoder truncation of the answer in an earlier version of the pipeline</li>
-    </ul>
-    <a class="project-link" href="https://github.com/TareqAldirawi94/llm-hallucination-crc" target="_blank">
+    <a class="project-link" href="https://github.com/TareqAldirawi94/sas-oncology-phase3" target="_blank">
       View on GitHub
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
     </a>
@@ -433,6 +393,76 @@
     </a>
   </div>
 
+  <div class="project">
+    <div class="project-header">
+      <h3><a href="https://github.com/TareqAldirawi94/external-control-arm-sim" target="_blank">External Control Arms for Single-Arm Oncology Trials</a></h3>
+      <div class="tags">
+        <span class="tag">R</span>
+        <span class="tag">Real-World Evidence</span>
+        <span class="tag">Survival</span>
+      </div>
+    </div>
+    <ul>
+      <li>Simulation study of five estimators of 12-month survival in the trial population when the control arm comes from real-world data: naive, propensity-score weighting, IPCW, outcome model and doubly robust</li>
+      <li>Six scenarios switch on confounding, informative censoring, poor overlap, model misspecification and unmeasured confounding; the doubly robust estimator survived one wrong model but not two, and no method removed unmeasured confounding</li>
+      <li>Bootstrap intervals reached nominal coverage in the base case but under-covered (88% to 91%) under poor overlap</li>
+    </ul>
+    <a class="project-link" href="https://github.com/TareqAldirawi94/external-control-arm-sim" target="_blank">
+      View on GitHub
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <div class="project">
+    <div class="project-header">
+      <h3><a href="https://github.com/TareqAldirawi94/omop-ps-survival" target="_blank">Propensity-Score Survival Analysis on OMOP CDM Data</a></h3>
+      <div class="tags">
+        <span class="tag">R</span>
+        <span class="tag">OMOP CDM</span>
+        <span class="tag">Propensity Scores</span>
+      </div>
+    </div>
+    <ul>
+      <li>New-user, active-comparator cohort study (celecoxib vs diclofenac, GI bleeding) on synthetic OHDSI data, with cohort definitions built on the OMOP vocabulary</li>
+      <li>A large-scale (lasso) propensity model with pre-specified GI risk factors uncovered channeling bias that a simple model missed: the hazard ratio fell from 1.35 unadjusted to 1.14 (95% CI 0.92 to 1.42)</li>
+      <li>Sensitivity analyses, 11 negative control outcomes with empirical calibration, and an E-value for unmeasured confounding</li>
+    </ul>
+    <a class="project-link" href="https://github.com/TareqAldirawi94/omop-ps-survival" target="_blank">
+      View on GitHub
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <div class="project">
+    <div class="project-header">
+      <h3><a href="https://github.com/TareqAldirawi94/llm-hallucination-crc">Mondrian Conformal Risk Control for LLM Hallucination Detection</a></h3>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Conformal Risk Control</span>
+        <span class="tag">scikit-learn</span>
+      </div>
+    </div>
+    <ul>
+      <li>Controlled per-domain false-negative rate on HaluBench (14,900 examples, 6 domains); over 200 passage-grouped resplits, recall averaged 90.0% to 90.9% in every domain, versus 54.8% to 97.0% for a pooled threshold</li>
+      <li>Audited four detectors (TF-IDF, MiniLM, relational features, zero-shot NLI) with passage-clustered bootstrap intervals; showed most apparent signal came from answer length, formatting and lexical overlap artifacts</li>
+      <li>Found and fixed passage leakage across splits and encoder truncation of the answer in an earlier version of the pipeline</li>
+    </ul>
+    <a class="project-link" href="https://github.com/TareqAldirawi94/llm-hallucination-crc" target="_blank">
+      View on GitHub
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <div class="project compact">
+    <div class="project-header">
+      <h3>Age-Group Calibration for Chest X-Ray Diagnosis</h3>
+      <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">R</span></div>
+    </div>
+    <ul>
+      <li>Scored about 112,000 ChestX-ray14 images with a pretrained DenseNet, then calibrated decision thresholds in R; standard calibration missed the false-negative target for the oldest patients, while group-conditional risk control kept every age group at target</li>
+    </ul>
+  </div>
+
   <div class="project compact">
     <div class="project-header">
       <h3>Conformal-Gated Retrieval-Augmented Question Answering</h3>
@@ -459,7 +489,7 @@
       <div class="tags"><span class="tag">R</span><span class="tag">Machine Learning</span></div>
     </div>
     <ul>
-      <li>Compared logistic regression, LASSO, random forest and gradient boosting on clinical records; found and removed a leakage source that inflated accuracy</li>
+      <li>Compared logistic regression, LASSO, random forest and XGBoost on public clinical records; follow-up time leaked the outcome, and removing it lowered AUC from 0.90 to 0.76</li>
     </ul>
   </div>
 
@@ -503,7 +533,7 @@
     <div class="year">August 2022 – Present · Advisor: Wenge Guo · Expected graduation: Spring 2027 · Full scholarship for academic merit</div>
     <div class="details">
       Dissertation: Advances in Conformal Risk Control with Applications to Multi-label Classification.
-      Coursework includes Survival Analysis, Design of Experiments, Statistical Inference, Generalized Linear Models, Advanced Statistical Learning, and Regression Analysis.
+      Coursework includes Survival Analysis, Design of Experiments, Statistical Inference, Generalized Linear Models, Advanced Statistical Learning, Regression Analysis, Statistical Computing with SAS and R, and Methods for Statistical Consulting.
     </div>
   </div>
 
@@ -516,7 +546,17 @@
   <div class="edu-item">
     <h3>Teaching</h3>
     <div class="school">Teaching Assistant, Department of Mathematical Sciences, NJIT</div>
-    <div class="year">2022 – Present · Calculus I and Calculus II</div>
+    <div class="year">2022 – Present · Calculus I and Calculus II recitations; also assisted with Introduction to Statistics and Probability Distributions</div>
+  </div>
+
+  <div class="edu-item">
+    <h3>Fellowships and Awards</h3>
+    <div class="details">Gregory Kriegsmann Fellowship, NJIT (2026) · Ahluwalia Doctoral Fellowship, NJIT (2023) · Full PhD scholarship for academic merit, NJIT (2022) · Stipendium Hungaricum Scholarship (2019–2021)</div>
+  </div>
+
+  <div class="edu-item">
+    <h3>Talks and Service</h3>
+    <div class="details">Two research talks in statistics seminars · poster at a SIAM conference · reviewer for IEEE and Elsevier journals</div>
   </div>
 </section>
 
@@ -524,6 +564,9 @@
   <h2>Skills &amp; Tools</h2>
 
   <div class="skills-grid">
+    <div class="label">Clinical trials</div>
+    <div class="value">Statistical Analysis Plans, sample size and power, group sequential designs (interim efficacy and futility), ANCOVA, survival endpoints (OS, PFS), trial simulation</div>
+
     <div class="label">Inference</div>
     <div class="value">Monte Carlo simulation, survival analysis (Kaplan–Meier, Cox, IPCW), multiple testing (FWER, k-FWER, FDR), GLMs and penalized regression, bootstrap</div>
 
@@ -531,7 +574,7 @@
     <div class="value">Conformal prediction and risk control, subgroup-level guarantees, distribution shift and importance weighting, leakage-aware validation</div>
 
     <div class="label">Real-world data</div>
-    <div class="value">EHR cohort construction (MIMIC-IV), OMOP CDM and SQL cohort definitions, propensity scores (IPTW, matching, large-scale lasso models), negative controls</div>
+    <div class="value">OMOP CDM cohort studies, propensity scores (IPTW, matching, large-scale lasso models), negative controls, external control arms</div>
 
     <div class="label">Machine learning</div>
     <div class="value">CNNs (DenseNet, EfficientNet), gradient boosting, random forests, LLM pipelines and retrieval-augmented generation</div>
@@ -539,8 +582,11 @@
     <div class="label">R</div>
     <div class="value">Shiny, survival, glmnet, MatchIt, ggplot2, tidyverse, R Markdown, Quarto, testthat, package development</div>
 
+    <div class="label">SAS</div>
+    <div class="value">DATA step, macros, PROC SEQDESIGN, SEQTEST, LIFETEST, PHREG</div>
+
     <div class="label">Python and tools</div>
-    <div class="value">PyTorch, scikit-learn, pandas, NumPy, statsmodels; SAS; Git and GitHub Actions; LaTeX</div>
+    <div class="value">PyTorch, scikit-learn, pandas, NumPy, statsmodels; Git and GitHub Actions; LaTeX</div>
 
     <div class="label">Compliance</div>
     <div class="value">PhysioNet-credentialed (MIMIC-IV); CITI human-subjects research training</div>
