@@ -359,7 +359,9 @@
     <ul>
       <li>Event-driven Phase III design with overall survival as the primary endpoint and progression-free survival as secondary, one interim analysis with an O'Brien-Fleming boundary, and Kaplan-Meier, log-rank and Cox analyses (PROC SEQDESIGN, SEQTEST, LIFETEST, PHREG)</li>
       <li>Operating characteristics from 1,000 simulated trials per scenario: 89.9% power and 2.0% type I error (one-sided 2.5%); trials that stopped at the interim overstated the treatment effect (mean hazard ratio 0.64 vs a true 0.70)</li>
-      <li>Under a delayed treatment effect, a standard futility rule stopped 46% of trials of an effective drug</li>
+      <li>Under a 6-month delayed effect, log-rank power fell from 90% to about 50%, and a standard beta-spending futility rule stopped 46% of trials of an effective drug</li>
+      <li>Built group sequential boundaries for a max-combo test (log-rank and Fleming-Harrington) from the correlation of the two statistics across looks: power under the delay rose from 47% to 59% with the type I error controlled at 2.5%, and a lenient futility rule stopped only 5% of trials of an effective drug</li>
+      <li>Sizing for the delay needs 941 deaths with the log-rank test against 700 with max-combo; for PFS and OS, the graphical approach kept a real OS benefit that a fixed sequence lost (OS power 0.88 against 0.17)</li>
     </ul>
     <a class="project-link" href="https://github.com/TareqAldirawi94/sas-oncology-phase3" target="_blank">
       View on GitHub
@@ -565,7 +567,7 @@
 
   <div class="skills-grid">
     <div class="label">Clinical trials</div>
-    <div class="value">Statistical Analysis Plans, sample size and power, group sequential designs (interim efficacy and futility), ANCOVA, survival endpoints (OS, PFS), trial simulation</div>
+    <div class="value">Statistical Analysis Plans, sample size and power, group sequential designs (interim efficacy and futility), non-proportional hazards (max-combo, RMST), multiplicity (graphical approach), ANCOVA, survival endpoints (OS, PFS), trial simulation</div>
 
     <div class="label">Inference</div>
     <div class="value">Monte Carlo simulation, survival analysis (Kaplan–Meier, Cox, IPCW), multiple testing (FWER, k-FWER, FDR), GLMs and penalized regression, bootstrap</div>
